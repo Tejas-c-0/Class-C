@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClassBridge | Gemma 4 Good Hackathon Starter</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Gemma 4 Good Hackathon starter</p>
+          <h1>ClassBridge</h1>
+          <p class="hero-text">
+            Turn one classroom artifact into a grounded lesson pack for mixed-ability,
+            multilingual, low-connectivity classrooms.
+          </p>
+          <div class="hero-tags">
+            <span>Future of Education</span>
+            <span>Digital Equity</span>
+            <span>Ollama-ready</span>
+            <span>Local-first</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="stat-card">
+            <span class="stat-label">Input</span>
+            <strong>Board photo, worksheet, or text</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Output</span>
+            <strong>Teacher plan, learner paths, parent note</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Why judges care</span>
+            <strong>Clear user, visible impact, credible local deployment</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="control-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Build the support pack</p>
+            <h2>One artifact, three audiences</h2>
+            <p>
+              Use Demo mode for instant storytelling, or switch to Ollama mode for a
+              real local Gemma 4 run.
+            </p>
+          </div>
+
+          <div id="scenario-strip" class="scenario-strip"></div>
+
+          <form id="builder-form" class="builder-form">
+            <label>
+              Mode
+              <select id="mode" name="mode">
+                <option value="demo">Demo mode</option>
+                <option value="ollama">Ollama + Gemma 4</option>
+              </select>
+            </label>
+
+            <label>
+              Demo scenario
+              <select id="scenarioId" name="scenarioId"></select>
+            </label>
+
+            <div class="grid-two">
+              <label>
+                Grade band
+                <select id="gradeBand" name="gradeBand">
+                  <option value="K-2">K-2</option>
+                  <option value="3-5" selected>3-5</option>
+                  <option value="6-8">6-8</option>
+                  <option value="9-12">9-12</option>
+                </select>
+              </label>
+
+              <label>
+                Subject
+                <select id="subject" name="subject">
+                  <option value="Math">Math</option>
+                  <option value="Science">Science</option>
+                  <option value="Literacy">Literacy</option>
+                  <option value="SocialStudies">Social Studies</option>
+                  <option value="General">General</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-two">
+              <label>
+                Connectivity
+                <select id="connectivityMode" name="connectivityMode">
+                  <option value="offline-first">Offline-first</option>
+                  <option value="intermittent">Intermittent</option>
+                  <option value="connected">Connected</option>
+                </select>
+              </label>
+
+              <label>
+                Languages
+                <input
+                  id="languages"
+                  name="languages"
+                  type="text"
+                  value="English, Hindi"
+                  placeholder="English, Hindi"
+                />
+              </label>
+            </div>
+
+            <label>
+              Teacher goal
+              <textarea
+                id="teacherGoal"
+                name="teacherGoal"
+                rows="3"
+                placeholder="Example: Help me explain the concept simply, differentiate for mixed learners, and create a parent note."
+              ></textarea>
+            </label>
+
+            <label>
+              Source text or lesson context
+              <textarea
+                id="sourceText"
+                name="sourceText"
+                rows="6"
+                placeholder="Paste the worksheet text, blackboard notes, or any context you want the model to use."
+              ></textarea>
+            </label>
+
+            <label>
+              Optional image
+              <input id="artifactImage" name="artifactImage" type="file" accept="image/*" />
+            </label>
+
+            <button id="submitButton" type="submit">Generate support pack</button>
+          </form>
+        </section>
+
+        <section class="results-panel">
+          <div class="results-topline">
+            <div>
+              <p class="eyebrow">Run status</p>
+              <h2>Judge-friendly output</h2>
+            </div>
+            <div id="healthBadge" class="health-badge">Checking Ollama...</div>
+          </div>
+
+          <div id="statusMessage" class="status-message">
+            Pick a scenario and generate your first pack.
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <h3>What this project is designed to show</h3>
+            <ul>
+              <li>A clear, underserved user: teachers with mixed-ability classes.</li>
+              <li>A visible workflow: artifact in, lesson pack out.</li>
+              <li>A believable deployment story: fully local with Ollama and Gemma 4.</li>
+              <li>A real impact angle: language access plus differentiated instruction.</li>
+            </ul>
+          </div>
+
+          <div id="resultRoot" class="result-root" hidden>
+            <article class="result-card standout">
+              <p class="eyebrow">Submission headline</p>
+              <h3 id="headline"></h3>
+              <p id="impactStory" class="body-copy"></p>
+            </article>
+
+            <div class="grid-two result-grid">
+              <article class="result-card">
+                <p class="eyebrow">Teacher plan</p>
+                <div id="teacherPlan"></div>
+              </article>
+
+              <article class="result-card">
+                <p class="eyebrow">Grounding and safety</p>
+                <div id="safetyChecks"></div>
+              </article>
+            </div>
+
+            <div class="grid-two result-grid">
+              <article class="result-card">
+                <p class="eyebrow">Learner differentiation</p>
+                <div id="studentPaths"></div>
+              </article>
+
+              <article class="result-card">
+                <p class="eyebrow">Parent support</p>
+                <div id="parentSupport"></div>
+              </article>
+            </div>
+
+            <div class="grid-two result-grid">
+              <article class="result-card">
+                <p class="eyebrow">Artifact evidence</p>
+                <div id="extraction"></div>
+              </article>
+
+              <article class="result-card">
+                <p class="eyebrow">Agent trace</p>
+                <div id="trace"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
